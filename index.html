@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>Map Gia Sư TutorX</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+
+body{
+margin:0;
+}
+
+#map{
+height:100vh;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="map"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+var map = L.map('map').setView([10.7769,106.7009],11)
+
+L.tileLayer(
+'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+{
+maxZoom:19
+}).addTo(map)
+
+
+/* DEMO LỚP */
+
+var lop1=L.marker([10.782,106.684]).addTo(map)
+
+lop1.bindPopup(
+"<b>Lớp L001</b><br>Toán<br>Học phí 2tr"
+)
+
+
+/* DEMO GIA SƯ */
+
+var gs1=L.circleMarker(
+[10.776,106.701],
+{color:"blue"}
+).addTo(map)
+
+gs1.bindPopup(
+"<b>Gia sư Nguyễn A</b><br>Dạy: Toán<br>Bán kính: 5km"
+)
+
+L.circle(
+[10.776,106.701],
+{
+radius:5000
+}
+).addTo(map)
+
+</script>
+
+</body>
+</html>
